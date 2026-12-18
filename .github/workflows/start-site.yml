@@ -10,7 +10,7 @@ on:
       dev:
         description: "Publish for development"
         type: boolean
-        # 教室版預設 false：網站直接放在 /xcratch.github.io/editor/，不放到 /dev/ 子目錄
+        # 教室版預設 false：網站直接放在 /pyes_codeClass/editor/，不放到 /dev/ 子目錄
         default: false
         required: true
 
@@ -48,7 +48,7 @@ jobs:
       - name: Checkout xcratch.github.io
         uses: actions/checkout@v4
         with:
-          repository: bai-collab/xcratch.github.io
+          repository: bai-collab/pyes_codeClass
           # 用觸發工作流程的分支（classroom），否則會拿到 main 的舊 preload-rules.json
           ref: ${{ github.ref }}
           path: ${{ env.XCRATCH_IO_DIR }}
@@ -123,7 +123,7 @@ jobs:
       - name: Checkout pages-state branch
         uses: actions/checkout@v4
         with:
-          repository: bai-collab/xcratch.github.io
+          repository: bai-collab/pyes_codeClass
           ref: pages-state
           path: ./temp-gh-pages
         continue-on-error: true
