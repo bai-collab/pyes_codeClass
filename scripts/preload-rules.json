@@ -1,6 +1,6 @@
 {
     "approved": [
-        "https://microbit-more.github.io/dist/microbitMore.mjs",
+        "https://bai-collab.github.io/mbit-more-v2/dist/microbitMore.mjs",
         "https://yokobond.github.io/xcx-http-request/dist/httpRequest.mjs",
         "https://yokobond.github.io/xcx-key-events/dist/keyEvents.mjs",
         "https://yokobond.github.io/xcx-gamepad/dist/webGamepad.mjs",

@@ -5,12 +5,13 @@ on:
     inputs:
       checkout_ref:
         description: "Checkout reference of Xcratch"
-        default: "xcratch.github.io"
+        default: "xcratch"
         required: true
       dev:
         description: "Publish for development"
         type: boolean
-        default: true
+        # 教室版預設 false：網站直接放在 /xcratch.github.io/editor/，不放到 /dev/ 子目錄
+        default: false
         required: true
 
 permissions:
@@ -39,14 +40,17 @@ jobs:
       - name: Checkout scratch-editor
         uses: actions/checkout@v4
         with:
-          repository: xcratch/scratch-editor
+          # 教室版：改用自己的 fork（預設分支 xcratch）
+          repository: bai-collab/scratch-editor
           ref: ${{ inputs.checkout_ref }}
           path: ${{ env.SCRATCH_EDITOR_DIR }}
       
       - name: Checkout xcratch.github.io
         uses: actions/checkout@v4
         with:
-          repository: xcratch/xcratch.github.io
+          repository: bai-collab/xcratch.github.io
+          # 用觸發工作流程的分支（classroom），否則會拿到 main 的舊 preload-rules.json
+          ref: ${{ github.ref }}
           path: ${{ env.XCRATCH_IO_DIR }}
       
       - name: Checkout xcratch-doc
@@ -113,10 +117,13 @@ jobs:
       - name: Move documentation files
         run: mv -T ${{ env.XCRATCH_DOC_DIR }}/docs ${{ env.PUBLIC_DIR }}/docs
 
+      # fork 首次執行時沒有 pages-state 分支，checkout 會失敗；
+      # continue-on-error 讓它略過，後續步驟都已用 [ -d ./temp-gh-pages/... ] 判斷，
+      # 且 peaceiris 的 force_orphan 會在首次部署時自動建立 pages-state 與 gh-pages。
       - name: Checkout pages-state branch
         uses: actions/checkout@v4
         with:
-          repository: xcratch/xcratch.github.io
+          repository: bai-collab/xcratch.github.io
           ref: pages-state
           path: ./temp-gh-pages
         continue-on-error: true
